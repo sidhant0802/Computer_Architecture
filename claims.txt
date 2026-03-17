@@ -1,0 +1,169 @@
+TITLE: Claims
+AUTHOR:
+Name - Sidhant Nirupam
+Roll No - 2401CS20
+Email-ID - sidhant_2401cs20@iitp.ac.in
+
+Declaration of Authorship:
+
+This claims.txt file is part of the miniproject of CS2206 (Computer Architecture) at the 
+department of Computer Science and Engineering, IIT Patna .
+
+
+All the files I submitted, asm.cpp and emu.cpp and claims.txt, have my name and Roll Number at the start, along with a declaration of authorship.
+The evidence for Assembler has been uploaded . As for the evidence for the emulator is uploaded
+
+Both of my c++ programs did not show any errors and warnings
+I have Compiled my code with g++ compiler
+
+I Compiled Code with:
+1. Assembler: (Requirement is <filename>.asm should be present in same folder which contain Assembler code) 
+	(i) g++ asm.cpp -o asm
+	(ii) ./asm file_name.asm
+
+2. Emulator: (Requirement is object file named as machinecode.o which is produced by asm.cpp)
+	(i) g++ emu.cpp -o emu
+	(ii) ./emu -t file_name.o
+
+
+Program format and structure:
+
+1. The assembler:
+ 	-> The assembler uses separate routines for Pass 1 and Pass 2, with two data structures to store labels (symbol table) and the mnemonic table along with their expected operands.
+    -> The assembler uses separate routines for Pass 1 and Pass 2.
+    -> Detects label errors
+        -> Duplicate labels, Invalid label syntax (non-alphanumeric), Unrecognized mnemonics, Missing or extra operands, Undefined symbols.
+    -> consistent and sensible formatting with sensible program structure. 
+    -> sensible variable, function & type names with explanatory comments.
+		-> advanced listing file.
+		-> assembles test programs.
+
+
+2. The emulator :
+	-> with two data structures to store respectively memory, mnemonic table with expected operands.
+    -> loads object file, 
+    -> The program can produce a memory dump before or after execution using the “-before” or “-after” options.
+    -> by giving the instruction like "-trace", the program prints the result of program executed.
+
+1. The assembler:
+I have tested on Bubble_Sort ,four examples given in assignment and three separate test cases made by me . 
+The analysis of the output and procedure is given as follows
+
+1. Bubble_Sort
+Input: bubble_sort.asm
+
+Output:
+Assembler: Successfully completed with no errors using asm.cpp. The assembler generated the required object and listing files.
+Emulation: The program executed using the emulator and performed bubble sort. The execution trace and log files were generated
+
+Attachement: 
+-bubble_sort.lst 
+-bubble_sort.log 
+-bubble_sort.o 
+-bubble_sort.trace 
+
+2. test1
+Input: test1.asm
+
+Output:
+   ->Assembler: Program compiled successfully and generated the listing and object files.
+   ->Emulation: The program executed the first few ldc instructions and then reached loop: br loop, which caused an infinite loop. The emulator detected this and stopped execution.
+
+Attachement:
+-test1.lst
+-test1.log
+-test1.o
+-test1.trace
+
+3. test2
+Input: test2.asm
+
+Output:
+    -> Assembler : 10 errors observed
+                    Error at Line 4 : Duplicate label found
+                    Error at Line 5 : No such label present!
+                    Error at Line 6 : Operand not correct
+                    Error at Line 7 : Missing operand
+                    Error at Line 8 : Unexpected operand present
+                    Error at Line 9 : Extra operand present
+                    Error at Line 9 : Operand not correct
+                    Error at Line 10 : Label naming rules violated
+                    Error at Line 11 : Mnemonic is wrong
+                    Error at Line 12 : Mnemonic is wrong
+    -> Emulator : ObjectCode couldn't be generated , so can't be emulated
+
+Attachement:
+-test2.log
+
+4. test3
+Input: test3.asm
+
+Output:
+    ->Assembler : The program assembled successfully with no errors and one warning indicating that the HALT instruction was not originally present.
+    ->Emulator : The SET Implementation executed before the program terminated at HALT.
+
+Attachement:
+-test3.lst
+-test3.log
+-test3.o
+-test3.trace
+
+5. test4
+Input: test4.asm
+
+Output :
+    -> Assembler : Was successful with zero Errors
+    -> Emulator : Was not successful, program got stuck in an infinite loop
+
+Attachement:
+-test4.lst
+-test4.log
+-test4.o
+-test4.trace
+
+6. Fibonacci_series
+Input: algorithm1.asm
+
+Output:
+   -> Assembler : Was successful with zero Errors
+   -> Emulator : Program executed successfully and halted normally
+
+Attachement:
+-algorithm1.log
+-algorithm1.lst
+-algorithm1.o
+-algorithm1.trace
+
+7. SUM of elements in an array 
+Input: algorithm2.asm
+
+Output:
+   -> Assembler : The Assembler completed successfully with zero errors.
+   -> Emulator : The emulator executed the program correctly. The program iterated through the array elements, 
+   added each element to the sum variable, and terminated with the HALT instruction after processing all elements.
+
+Attachement:
+-algorithm2.log
+-algorithm2.lst
+-algorithm2.o
+-algorithm2.trace
+
+8. Sum of first N natural numbers
+Input: algorithm3.asm
+
+Output:
+   -> Assembler : The Assembler process completed successfully with zero errors.
+   -> Emulator : The emulator executed the program correctly. The program
+    iteratively added the numbers from N down to 1 and stored the result in
+    the sum variable. The loop terminated when N became zero and the program
+    stopped with the HALT instruction.
+
+Attachement:
+-algorithm3.log
+-algorithm3.lst
+-algorithm3.o
+-algorithm3.trace
+
+
+2. The Emulator:
+I have tested the above examples with the made emulator 
