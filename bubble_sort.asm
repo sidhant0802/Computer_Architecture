@@ -11,7 +11,7 @@ outerloop:
 ldl 0
 adc -1
 stl 0       ; i = i - 1
-ldl 0       ; FIX: Reload 'i' into A for the branch check!
+ldl 0       ; 
 brz done    ; if i == 0, sorting is done
 
 ldl 0

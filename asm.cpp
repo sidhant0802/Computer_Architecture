@@ -10,6 +10,12 @@ department of Computer Science and Engineering, IIT Patna .
 */
 
 #include <bits/stdc++.h>
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <iomanip>
+#include <regex>
 using namespace std;
 
 map<string, pair<int, int>> opcode;
@@ -49,14 +55,14 @@ int convertBase(string &s, int start, int base){
 }
 
 // Converts an integer value to an 8-character hexadecimal string
-string itohex(int value){
-    // to store result on
-    ostringstream oss;
-    int len = 8;
-    oss<<hex<<setw(len)<<setfill('0')<<value;
-    string ans=oss.str();
-    if (len<ans.length()){
-        ans=ans.substr(ans.length()-len,len);   }
+string itohex(int value) {
+    string hex = "0123456789abcdef";
+    string ans = "";
+    for (int i = 0; i < 8; i++) {
+        int digit = value & 15;   // last 4 bits
+        ans = hex[digit] + ans;   // prepend
+        value = value >> 4;       // shift right
+    }
     return ans;
 }
 
@@ -72,24 +78,34 @@ string instruction_final(const pair<int,int>p){
 }
 
 // subroutine to remove whitespaces from left and right side of a string
-void strip(string &s){
-    s=regex_replace(s,regex("^\\s+"), string(""));
-    s=regex_replace(s,regex("\\s+$"), string(""));
-    return;
+void strip(string &s) {
+    int start = 0, end = s.size() - 1;
+
+    // remove leading spaces
+    while (start < s.size() && isspace(s[start])) start++;
+
+    // remove trailing spaces
+    while (end >= start && isspace(s[end])) end--;
+
+    s = s.substr(start, end - start + 1);
 }
+
+
+// fetch operand value 
 void getArg(string &oprnd, int &arg, int op, int pc){
     // Check whether the operand represents a label
     if(!((oprnd[0]<='z'&&oprnd[0]>='a')||(oprnd[0]<='Z'&&oprnd[0]>='A'))){
-        if (oprnd[0] == '0'){
-            arg = convertBase(oprnd, 1, 8);
-        }
-        else if (oprnd.substr(0, 2) == "0x"){
-            arg = convertBase(oprnd, 2, 16);
-        }
-        else{
-            arg=convertBase(oprnd, 0, 10);
-        }
+        if (oprnd.substr(0, 2) == "0x"){
+    arg = stoi(oprnd, nullptr, 16);
+}
+else if (oprnd[0] == '0' && oprnd.length() > 1){
+    arg = stoi(oprnd, nullptr, 8);
+}
+else{
+    arg = stoi(oprnd, nullptr, 10);
+}
     }
+
     // oprnd is a value
     else{
         // if label's value is ovrwritten by SET instruction then we need to fetch its value from here
@@ -258,6 +274,8 @@ void checkOperands(map<int,int> &pctoline){
     }
 }
 
+
+
 // Second pass of the assembler
 // This pass converts instructions into machine code
 void second_pass(map<int,int> &pctoline){
@@ -286,6 +304,8 @@ void second_pass(map<int,int> &pctoline){
         machinecode.push_back({arg, opc});
     }
 }
+
+
 
 int main(int a1,char *a2[]){
     // stores instructions with their PC value (mnemonic + operand)

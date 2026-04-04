@@ -1,24 +1,43 @@
-; Sum of first N natural numbers
+ldc start
+a2sp
 
-        ldc 6
-        stl 0          ; n
+; n = 7
+ldc 7
+ldc n
+stnl 0
 
-        ldc 0
-        stl 1          ; sum
+; sum = 0
+ldc 0
+ldc sum
+stnl 0
 
-loop:   ldl 0
-        brz end
+loop:
+ldc n
+ldnl 0
+brz done        ; if n == 0 → stop
 
-        ldl 1
-        ldl 0
-        add
-        stl 1
+; sum = sum + n
+ldc sum
+ldnl 0
+ldc n
+ldnl 0
+add
+ldc sum
+stnl 0
 
-        ldl 0
-        ldc 1
-        sub
-        stl 0
+; n = n - 1
+ldc n
+ldnl 0
+adc -1
+ldc n
+stnl 0
 
-        br loop
+br loop
 
-end:    HALT 
+done:
+HALT
+
+; -------- DATA --------
+start: data 1000
+n:     data 0
+sum:   data 0

@@ -10,6 +10,12 @@ department of Computer Science and Engineering, IIT Patna .
 */
 
 #include <bits/stdc++.h>
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <string>
+#include <iomanip>
+#include <regex>
 using namespace std;
 // map that converts opcode -> mnemonic name
 map<int, string> opcodeMap;
@@ -33,15 +39,15 @@ int memoryArr[10000], A = 0, B = 0, PC = 0, SP = 9999;
 
 // convert integer to 8 digit hexadecimal string
 // used while printing registers and memory
-string itohex(int val){
-    ostringstream ss;
-    int len = 8;
-    ss << hex << setw(len) << setfill('0') << val;
-    string res = ss.str();
-    if (len < res.length()){
-        res = res.substr(res.length() - len, len);
+string itohex(int value) {
+    string hex = "0123456789abcdef";
+    string ans = "";
+    for (int i = 0; i < 8; i++) {
+        int digit = value & 15;   // last 4 bits
+        ans = hex[digit] + ans;   // prepend
+        value = value >> 4;       // shift right
     }
-    return res;
+    return ans;
 }
 
 // prints memory content in formatted form
@@ -163,7 +169,7 @@ int main(int a1, char *argv[]){
     string mode = argv[1], input_file = argv[2];
     int dotpos = -1;
     // locate extension of file
-    for (size_t i = 0; i < input_file.length(); i++){
+    for (int i = 0; i < input_file.length(); i++){
         if (input_file[i] == '.'){
             dotpos = i;
             break;

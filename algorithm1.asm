@@ -1,24 +1,65 @@
-; fibonacci series
- 
-        ldc 10        ; n = 10
-        stl 0
-        ldc 0         ; a = 0
-        stl 1
-        ldc 1         ; b = 1
-        stl 2
-loop:   ldl 0         ; load n
-        brz end       ; if n == 0 stop
-        ldl 1         ; A = a
-        ldl 2         ; B = b
-        add           ; A = a + b
-        stl 3         ; c = a + b
-        ldl 2         ; a = b
-        stl 1
-        ldl 3         ; b = c
-        stl 2
-        ldl 0
-        ldc 1
-        sub           ; n = n - 1
-        stl 0
-        br loop
-end:    HALT
+ldc start
+a2sp
+
+ldc 0
+ldc a
+stnl 0
+
+ldc 1
+ldc b
+stnl 0
+
+ldc 0
+ldc i
+stnl 0
+
+loop:
+ldc n
+ldnl 0
+ldc i
+ldnl 0
+sub
+brz done
+brlz done
+
+ldc a
+ldnl 0
+ldc b
+ldnl 0
+add
+ldc temp
+stnl 0
+
+ldc b
+ldnl 0
+ldc a
+stnl 0
+
+ldc temp
+ldnl 0
+ldc b
+stnl 0
+
+ldc i
+ldnl 0
+adc 1
+ldc i
+stnl 0
+
+br loop
+
+done:
+ldc a
+ldnl 0
+ldc ans
+stnl 0
+
+HALT
+
+start: data 1000
+n:     data 10
+a:     data 0
+b:     data 0
+i:     data 0
+temp:  data 0
+ans:   data 0

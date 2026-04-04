@@ -1,40 +1,52 @@
-; Sum of elements in an array
+ldc start
+a2sp
 
-        ldc 5
-        stl 0          ; n = number of elements
+ldc 0
+ldc i
+stnl 0
 
-        ldc 0
-        stl 1          ; sum = 0
+ldc 0
+ldc sum
+stnl 0
 
-        ldc arr
-        stl 2          ; pointer to array
+loop:
+ldc n
+ldnl 0
+ldc i
+ldnl 0
+sub
+brz done
+brlz done
 
-loop:   ldl 0
-        brz end        ; if n == 0 stop
+ldc arr
+ldc i
+ldnl 0
+add
+ldnl 0
 
-        ldl 2
-        ldnl 0         ; load array element
-        ldl 1
-        add
-        stl 1          ; sum = sum + arr[i]
+ldc sum
+ldnl 0
+add
+ldc sum
+stnl 0
 
-        ldl 2
-        ldc 1
-        add
-        stl 2          ; move to next element
+ldc i
+ldnl 0
+adc 1
+ldc i
+stnl 0
 
-        ldl 0
-        ldc 1
-        sub
-        stl 0          ; n = n - 1
+br loop
 
-        br loop
+done:
+HALT
 
-end:    HALT
+start: data 1000
+n:     data 4
+i:     data 0
+sum:   data 0
 
-
-arr:    data 2
-        data 4
-        data 6
-        data 8
-        data 10
+arr:   data 3
+       data 21
+       data 12
+       data 2
